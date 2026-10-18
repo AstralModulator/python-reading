@@ -101,9 +101,9 @@ def make_cases(n: int) -> dict[str, tuple[str, str, bool]]:
     a, b = make_anagram_pair(n)
     other = "a" if b[-1] != "a" else "b"
     return {
-        "anagram" : (a, b, True),
-        "same length not anagram" : (a, b[:-1] + other, False),
-        "different length" : (a, b[:-1], False)
+        'anagrams' : (a, b, True),
+        'same length not anagrams' : (a, b[:-1] + other, False),
+        'different length not anagrams' : (a, b[-1], False)
     }
 
 def time_per_call(func, *args, repeat: int = 5) -> float:
@@ -113,14 +113,16 @@ def time_per_call(func, *args, repeat: int = 5) -> float:
     best = min(timer.repeat(repeat = repeat, number = number))
     return best/number * 1_000_000
 
-def benchmark() -> None:
-    for n in sizes:
-        for case_name, (a, b, expected) in make_cases(n).items():
+def benchmark():
+    for size in sizes:
+        for key, (a, b, expected) in make_cases(size).items():
             for func in functions:
-                assert func(a, b) == expected, f"{func.__name__} wrong on {case_name}"
-            print(f"\nn = {n} {case_name}")
+                assert func(a, b) == expected, f"{func} failed for {key}"
+            print(f"\nn = {size:,} {key}")
             for func in functions:
-                print(f"  {func.__name__:<25} {time_per_call(func, a, b):>12.2f} µs per call")
+                print(f"{func.__name__:<25} {time_per_call(func, a, b):>12.2f} µs per call")
+
+
 
 if __name__ == "__main__":
     import doctest
