@@ -1,3 +1,4 @@
+from timeit import timeit
 from timeit import Timer
 import string
 
@@ -102,21 +103,17 @@ pangram_dataset = {
 
 functions = [is_pangram, is_pangram_faster, is_pangram_fastest]
 
-def timer_per_call(func, st: str, repeat: int = 5) -> float:
-    timer = Timer(lambda: func(st))
-    number,_ = timer.autorange()
-    best = min(timer.repeat(repeat = repeat, number = number))
-    return best/number * 1_000_000
-
-def benchmark():
-    for key, value in pangram_dataset.items():
-        for func in functions:
-            assert func(key) == value, f"{func} failed at phrase {key}"
-
-        for func in functions:
-            print(f"{func.__name__:<25} {timer_per_call(func, key):>12.2f} micro sec per call.")
+def benchmark(func) -> None:
+    stmt = f"all({func.__name__}(key) == value for key, value in pangram_dataset.items())"
+    setup = f"from __main__ import {func.__name__}, pangram_dataset"
+    number = 50000
+    result = timeit(stmt = stmt, setup = setup, number = number)
+    print(f"{func.__name__:<25} {number} times {result:.5f} seconds")
 
 if __name__ == "__main__":
-    import doctest
-    doctest.testmod()
-    benchmark()
+    for key, value in pangram_dataset.items():
+        for func in functions:
+            assert func(key) == value, f"{func.__name__} failed on {key}"
+
+    for func in functions:
+        benchmark(func)
