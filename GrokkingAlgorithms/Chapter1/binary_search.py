@@ -27,6 +27,9 @@ def binary_search(arr: list[int], target: int) -> int:
 arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 functions = [binary_search]
 
+def make_cases(n: int) -> dict[str, tuple[int, int]]:
+
+
 def time_per_call(func, arr: list[int], target: int, repeat: int = 5):
     timer = Timer(lambda: func(arr, target))
     number,_ = timer.autorange()
