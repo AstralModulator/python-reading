@@ -1,12 +1,16 @@
 def fib(n: int) -> int:
-    """Prints Fibonaci Sequence upto the n'th term"""
+    """Prints Fibonaci Sequence upto n"""
     a, b = 0, 1
-    print(a, b)
-    for _ in range(n):
+    while a < n:
         c = a
         a = b 
-        b = c + b 
+        b = b + c 
         print(b)
-    print()
+
+if __name__ == '__main__':
+    import sys 
+    print(fib(int(sys.argv[1])))
+
+
 
 
