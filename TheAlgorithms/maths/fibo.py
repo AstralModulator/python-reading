@@ -173,13 +173,6 @@ def fibo_matrix_mul(n: int) -> list[int]:
     for i in range(1, n + 1):
         seq.append(matrix_mul(m, i))
     return seq
-        
-
-     
-            
-
-    
-
 
 sizes = [10, 100, 10_000]
 funcs = [fibo, fibo_yield, fibo_recurrsive_cache, fibo_matrix_mul]
