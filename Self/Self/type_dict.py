@@ -1,14 +1,13 @@
-from typing import TypedDict
+from typing import TypedDict, Unpack
 
 
-class Movie(TypedDict):
+class Movie(TypedDict, extra_items=str):
     name: str
     age: int
 
 
-class RatedMovie(Movie):
-    rate: int
+def f_name(**kwargs: Unpack[Movie]):
+    pass
 
 
-m2: RatedMovie = {"name": "Dip Kiran Limbu", "age": 19, "rate": 10}
-m1: Movie = m2
+f_name(name="Dip Kiran Limbu", age=18)
