@@ -103,7 +103,7 @@ def make_cases(n: int) -> dict[str, tuple[str, str, bool]]:
     return {
         'anagrams' : (a, b, True),
         'same length not anagrams' : (a, b[:-1] + other, False),
-        'different length not anagrams' : (a, b[-1], False)
+        'different length not anagrams' : (a, b[:-1], False)
     }
 
 def time_per_call(func, *args, repeat: int = 5) -> float:
